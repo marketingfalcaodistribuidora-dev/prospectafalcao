@@ -17,7 +17,7 @@ Site estático (HTML, CSS e JavaScript puros, sem dependências), publicado na V
 
 Os dados da lista ficam cifrados em `dados.enc` (AES-256-GCM, chave derivada de um código de acesso). O repositório é público, por isso o texto aberto (`dados.json`) **nunca** é versionado. O app pede o código na primeira vez e o guarda no aparelho.
 
-Fontes: diretório Solutudo, Receita Federal (via BrasilAPI), Censo 2022 do IBGE (CNEFE, para localizar cada número de porta) e OSRM/OpenStreetMap (distâncias de carro).
+Fontes: diretório Solutudo, Google Maps (busca por posto de molas, linha pesada e oficina de caminhões; traz categoria, nota e a posição exata), Receita Federal (via BrasilAPI), Censo 2022 do IBGE (CNEFE, para localizar cada número de porta) e OSRM/OpenStreetMap (distâncias de carro).
 
 ## Atualizar os dados
 

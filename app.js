@@ -335,13 +335,16 @@
       ? `<a class="b" target="_blank" rel="noopener" href="${esc(e.ig)}">Instagram</a>`
       : `<a class="b" target="_blank" rel="noopener" href="${esc(e.igb)}">Buscar Instagram</a>`;
     const temNota = !!(s.a && s.a.trim());
+    const nota = e.gm
+      ? `<span class="pill est" title="Nota no Google Maps">★ ${String(e.gm[0]).replace(".", ",")} (${e.gm[1]})</span>`
+      : "";
     return `<article class="card n${e.n}${s.v ? " feito" : ""}" data-id="${esc(e.id)}">
   <div class="cab">
     ${e.p ? `<div class="num" title="Ordem na rota">${e.p}</div>` : ""}
     <div class="t">
       <div class="nome">${esc(e.nome)}</div>
       <div class="end">${esc(e.end)}</div>
-      <div class="meta"><span class="pill n${e.n}">${NIVEL[e.n]}</span><span class="pill">${esc(e.perfil)}</span>${avisos}</div>
+      <div class="meta"><span class="pill n${e.n}">${NIVEL[e.n]}</span><span class="pill">${esc(e.perfil)}</span>${nota}${avisos}</div>
     </div>
     <label class="vis" title="Marcar como visitada"><input type="checkbox" data-id="${esc(e.id)}" aria-label="Visitada"${s.v ? " checked" : ""}><span>✓</span></label>
   </div>
