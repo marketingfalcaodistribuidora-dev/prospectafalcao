@@ -20,6 +20,10 @@
         })[c],
     );
 
+  const ICONE_MAPA =
+    '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.4" fill="currentColor"/></svg>';
+  const ICONE_NOTA =
+    '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   const NIVEL = { 1: "Alta", 2: "Média", 3: "Baixa", 9: "Inativa" };
   const GRUPO = {
     1: "Certeza alta",
@@ -311,9 +315,7 @@
         ? `<a class="b prim wpp" target="_blank" rel="noopener" href="https://wa.me/55${p1[1]}">WhatsApp ${esc(p1[0])}</a>`
         : `<a class="b prim" href="tel:+55${p1[1]}">Ligar ${esc(p1[0])}</a>`
       : '<span class="b prim off">Sem telefone</span>';
-    const ir = e.go
-      ? `<a class="b" target="_blank" rel="noopener" href="${esc(e.go)}" aria-label="Ir até aqui">Ir ↗</a>`
-      : "";
+    const mapa = `<a class="b mapa" target="_blank" rel="noopener" href="${esc(e.maps)}">${ICONE_MAPA}Ver no mapa</a>`;
     const avisos = e.av
       .map(
         (a) =>
@@ -343,34 +345,16 @@
     </div>
     <label class="vis" title="Marcar como visitada"><input type="checkbox" data-id="${esc(e.id)}" aria-label="Visitada"${s.v ? " checked" : ""}><span>✓</span></label>
   </div>
-  <div class="acoes">${primario}${ir}<button class="b ic${temNota ? " tem" : ""}" type="button" data-acao="nota" aria-label="${temNota ? "Ver anotação" : "Anotar"}" title="Anotação">✎</button></div>
+  <div class="acoes">${primario}<div class="acoes2">${mapa}<button class="b nt${temNota ? " tem" : ""}" type="button" data-acao="nota" aria-label="${temNota ? "Ver anotação" : "Anotar"}" title="Anotação">${ICONE_NOTA}<span>${temNota ? "Anotação" : "Anotar"}</span></button></div></div>
   <textarea class="nota" data-id="${esc(e.id)}" placeholder="Com quem falou, o que compra…" aria-label="Anotações"${temNota ? "" : " hidden"}>${esc(s.a || "")}</textarea>
   <details class="mais"><summary>Detalhes</summary><div class="det">
     ${e.razao && e.razao.toLowerCase() !== e.nome.toLowerCase() ? `<div class="mu">${esc(e.razao)}</div>` : ""}
     ${e.cep ? `<div class="mu">CEP ${esc(e.cep)}</div>` : ""}
     <div class="ok">✔ ${esc(e.chk.join(" · "))}</div>
     ${e.av.map((a) => `<div class="aviso-l">⚠ ${esc(a)}</div>`).join("")}
-    <div class="links"><a class="b" target="_blank" rel="noopener" href="${esc(e.maps)}">Ver no Maps</a>${telefones}${e.em ? `<a class="b" href="mailto:${esc(e.em)}">E-mail</a>` : ""}${ig}<a class="b" target="_blank" rel="noopener" href="${esc(e.dir)}">Diretório</a></div>
+    <div class="links">${e.go ? `<a class="b" target="_blank" rel="noopener" href="${esc(e.go)}">Traçar rota</a>` : ""}${telefones}${e.em ? `<a class="b" href="mailto:${esc(e.em)}">E-mail</a>` : ""}${ig}<a class="b" target="_blank" rel="noopener" href="${esc(e.dir)}">Diretório</a></div>
   </div></details>
 </article>`;
-  }
-
-  /* ---------- cabeçalho: some ao rolar para baixo, volta ao rolar para cima ---------- */
-  function cabecalhoInteligente() {
-    const topo = $("#topo");
-    let ultimo = 0;
-    window.addEventListener(
-      "scroll",
-      () => {
-        const y = window.scrollY;
-        const aberto = !$("#menu").hidden || !$("#busca").hidden;
-        if (!aberto && y > 140 && y > ultimo + 8) topo.classList.add("oculto");
-        else if (y < ultimo - 8 || y <= 140 || aberto)
-          topo.classList.remove("oculto");
-        ultimo = y;
-      },
-      { passive: true },
-    );
   }
 
   /* ---------- início ---------- */
@@ -378,9 +362,17 @@
     D = dados;
     S = lerEstado();
     $("#hoje").textContent = D.hoje;
+    let regiaoAtual = null;
     $("#cid").innerHTML = D.cidades
-      .map((c) => `<option>${esc(c.nome)} (${c.n})</option>`)
-      .join("");
+      .map((c) => {
+        let cab = "";
+        if (c.reg && c.reg !== regiaoAtual) {
+          cab = (regiaoAtual ? "</optgroup>" : "") + `<optgroup label="${esc(c.reg)}">`;
+          regiaoAtual = c.reg;
+        }
+        return cab + `<option>${esc(c.nome)} (${c.n})</option>`;
+      })
+      .join("") + (regiaoAtual ? "</optgroup>" : "");
     const ult = ler(CHAVE + ":cidade");
     if (ult) $("#cid").selectedIndex = Math.min(+ult, D.cidades.length - 1);
     const ord = ler(CHAVE + ":ordem");
@@ -466,6 +458,7 @@
           .querySelector('[data-acao="nota"]');
         const tem = ev.target.value.trim() !== "";
         btn.setAttribute("aria-label", tem ? "Ver anotação" : "Anotar");
+        btn.querySelector("span").textContent = tem ? "Anotação" : "Anotar";
         btn.classList.toggle("tem", tem);
         if (!tem) ev.target.hidden = true;
       }
@@ -497,7 +490,6 @@
       }
     };
 
-    cabecalhoInteligente();
     if (!salvouOk)
       avisar(
         'Este navegador não deixa salvar. As anotações podem se perder ao fechar o app.',

@@ -1,14 +1,15 @@
 # Prospecção Falcão
 
-App de celular para o representante prospectar lojas de autopeças, postos de molas e comércios de peças de caminhão na região de Irecê (BA).
+App de celular para o representante prospectar lojas de autopeças, postos de molas e comércios de peças de caminhão na região de Itapetinga (BA). A lista de Irecê foi retirada do site e está guardada fora do repositório, para voltar quando for preciso.
 
 Site estático (HTML, CSS e JavaScript puros, sem dependências), publicado na Vercel.
 
 ## O que faz
 
 - Escolhe a cidade, vê as empresas e **ordena por rota** (menor caminho de carro) ou **por certeza** (alta, média, baixa).
-- Toca para ligar, abrir o WhatsApp, o Google Maps ou "Ir até aqui".
+- Toca para ligar, abrir o WhatsApp ou ver a empresa no mapa (em "Detalhes" há também "Traçar rota").
 - Marca **Visitada** e escreve **anotações** em cada empresa. Tudo fica salvo no aparelho (`localStorage`), com gravação imediata.
+- O cabeçalho (cidade, ordem e filtros) fica fixo ao rolar a lista.
 - Abre no **tema claro**; o menu tem a opção de usar o tema escuro (fica lembrada no aparelho).
 - Funciona sem internet depois da primeira abertura (service worker) e pode ser instalado na tela inicial.
 
@@ -20,7 +21,7 @@ Fontes: diretório Solutudo, Receita Federal (via BrasilAPI), Censo 2022 do IBGE
 
 ## Atualizar os dados
 
-1. Gerar o novo `dados.json` (script de coleta, fora deste repositório).
+1. Gerar o novo `dados.json` (script de coleta, fora deste repositório; ele só inclui as regiões liberadas para o site).
 2. Cifrar: `node empacota.mjs dados.json dados.enc "<código de acesso>"`.
 3. Commit e push: a Vercel publica sozinha.
 
