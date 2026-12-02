@@ -1,12 +1,13 @@
 # Prospecção Falcão
 
-App de celular para o representante prospectar lojas de autopeças, postos de molas e comércios de peças de caminhão na região de Itapetinga (BA). A lista de Irecê foi retirada do site e está guardada fora do repositório, para voltar quando for preciso.
+App de celular para o representante prospectar lojas de autopeças, postos de molas e comércios de peças de caminhão nas regiões de Itapetinga e de Itabuna/Ilhéus (BA). A lista de Irecê foi retirada do site e está guardada fora do repositório, para voltar quando for preciso.
 
 Site estático (HTML, CSS e JavaScript puros, sem dependências), publicado na Vercel.
 
 ## O que faz
 
 - Escolhe a cidade, vê as empresas e **ordena por rota** (menor caminho de carro) ou **por certeza** (alta, média, baixa).
+- Filtra por categoria: **Todos** mostra tudo; tocar em Alta, Média, Baixa ou Inativas mostra só aquela ("Não visitadas" combina com qualquer uma).
 - Toca para ligar, abrir o WhatsApp ou ver a empresa no mapa (em "Detalhes" há também "Traçar rota").
 - Marca **Visitada** e escreve **anotações** em cada empresa. Tudo fica salvo no aparelho (`localStorage`), com gravação imediata.
 - O cabeçalho (cidade, ordem e filtros) fica fixo ao rolar a lista.

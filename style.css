@@ -198,8 +198,9 @@ input[type="password"] {
 }
 .chip.on {
   border-color: var(--ac);
-  background: var(--soft);
-  color: var(--ac);
+  background: var(--ac);
+  color: var(--ac-tx);
+  font-weight: 600;
 }
 .chip.on b {
   color: inherit;

@@ -35,7 +35,7 @@
   let D = null; // dados
   let S = {}; // estado: { id: { v: bool, a: texto, t: timestamp } }
   let salvouOk = true;
-  let niveis = new Set([1, 2, 3]);
+  let filtro = 0; // 0 = todos; 1, 2, 3 ou 9 = só aquela categoria
   let ordem = "rota";
   let soPendentes = false;
 
@@ -233,11 +233,12 @@
     daCidade(cidadeAtual()).forEach((e) => {
       m[e.n]++;
     });
+    m[0] = m[1] + m[2] + m[3] + m[9];
     $$(".chip[data-n]").forEach((b) => {
       const n = +b.dataset.n;
       b.querySelector(".cont").textContent = m[n];
-      b.classList.toggle("on", niveis.has(n));
-      b.setAttribute("aria-pressed", String(niveis.has(n)));
+      b.classList.toggle("on", filtro === n);
+      b.setAttribute("aria-pressed", String(filtro === n));
     });
   }
 
@@ -268,7 +269,7 @@
     atualizarChips();
     atualizarInfo();
     const it = daCidade(c).filter((e) => {
-      if (!niveis.has(e.n)) return false;
+      if (filtro && e.n !== filtro) return false;
       if (soPendentes && (S[e.id] || {}).v) return false;
       if (!q) return true;
       const texto = (
@@ -405,8 +406,8 @@
     $$(".chip[data-n]").forEach((b) => {
       b.onclick = () => {
         const n = +b.dataset.n;
-        if (niveis.has(n)) niveis.delete(n);
-        else niveis.add(n);
+        filtro = filtro === n ? 0 : n; // tocar de novo na mesma ficha volta para "Todos"
+        window.scrollTo(0, 0);
         render();
       };
     });
